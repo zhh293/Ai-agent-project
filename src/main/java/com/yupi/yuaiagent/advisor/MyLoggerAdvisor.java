@@ -14,6 +14,8 @@ import reactor.core.publisher.Flux;
  * 自定义日志 Advisor
  * 打印 info 级别日志、只输出单次用户提示词和 AI 回复的文本
  */
+//这部分课中基本没有相关的讲解，需要自行翻阅SpringAI的文档
+//这一部分主要是运用现成的接口来在用户请求ai前后增加某些功能，类似于AOP切面编程
 @Slf4j
 public class MyLoggerAdvisor implements CallAdvisor, StreamAdvisor {
 

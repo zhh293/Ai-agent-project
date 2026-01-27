@@ -36,7 +36,8 @@ public class LoveApp {
             "引导用户详述事情经过、对方反应及自身想法，以便给出专属解决方案。";
 
     /**
-     * 初始化 ChatClient
+     * 初始化 ChatClient，其实可以单独放在一个Configuration类中，使用注解@Bean来初始化
+     * 当前使用的是构造器注入
      *
      * @param dashscopeChatModel
      */
@@ -119,6 +120,11 @@ public class LoveApp {
         return loveReport;
     }
 
+
+    //RAG的应用，只需要记住核心原理，当添加文档的时候，就是把正常的语句通过embeddingAI转换成向量存储起来
+    //当用户开始提问的时候，就会把用户的问题也通过embeddingAI转换成向量，然后和存储在向量数据库中的向量进行相似度计算，
+    // 找到最相似的文档，然后把文档的内容作为上下文，和用户的问题一起发送给ai，ai就会根据上下文来回答用户的问题
+
     // AI 恋爱知识库问答功能
 
     @Resource
@@ -175,6 +181,8 @@ public class LoveApp {
 
     /**
      * AI 恋爱报告功能（支持调用工具）
+     * 
+     * 这里也可以在Configuration类中配置这个chatclient，提前注入好工具和Advisor
      *
      * @param message
      * @param chatId

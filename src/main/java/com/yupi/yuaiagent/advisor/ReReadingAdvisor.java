@@ -13,6 +13,7 @@ import reactor.core.publisher.Flux;
  * 自定义 Re2 Advisor
  * 可提高大型语言模型的推理能力
  */
+//这部分同理，这部分的主要功能就是在向云端ai发请求前拦截提示词，然后对其进行一个增强
 public class ReReadingAdvisor implements CallAdvisor, StreamAdvisor {
 
     /**

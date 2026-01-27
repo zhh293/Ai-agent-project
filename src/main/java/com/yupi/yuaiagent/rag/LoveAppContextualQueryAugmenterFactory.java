@@ -5,6 +5,10 @@ import org.springframework.ai.rag.generation.augmentation.ContextualQueryAugment
 
 /**
  * 创建上下文查询增强器的工厂
+ * <p>
+ * 该类的主要作用是配置 RAG（检索增强生成）流程中的上下文处理逻辑。
+ * 具体实现了当无法从知识库中检索到相关内容（上下文为空）时的兜底策略：
+ * 强制返回一段预设的提示语，告知用户仅支持回答恋爱相关问题，从而避免 AI 在缺乏知识库支持时“胡言乱语”或回答越界问题。
  */
 public class LoveAppContextualQueryAugmenterFactory {
 
