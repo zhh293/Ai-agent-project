@@ -1,0 +1,8 @@
+profile: yachiyo
+addressing:
+  default_user_title: "Master"
+  custom_name: ""
+  use_custom_first: true
+guidance:
+  prompt_if_missing_name: true
+  remind_cooldown_hours: 24
